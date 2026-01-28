@@ -59,4 +59,12 @@ crate.annotation(
     crate = "zenoh-util",
     override_target_lib = "@zenoh//commons/zenoh-util",
 )
+crate.annotation(
+    crate = "serde_json",
+    override_target_lib = "@zenoh//:serde_json",
+)
+crate.annotation(
+    crate = "async-trait",
+    override_target_lib = "@zenoh//:async-trait",
+)
 use_repo(crate, "crates_zenoh_backend_filesystem")

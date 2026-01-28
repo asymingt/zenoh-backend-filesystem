@@ -21,22 +21,18 @@ package(default_visibility = ["//visibility:public"])
 cargo_build_script(
     name = "build_script",
     srcs = ["build.rs"],
-    deps = all_crate_deps(build = True, normal = True),
+    deps = all_crate_deps(build = True),
+    proc_macro_deps = all_crate_deps(proc_macro = True),
 )
 
 rust_shared_library(
-    name = "zenoh-backend-filesystem_so",
+    name = "zenoh_backend_fs",
     srcs = glob(["src/**/*.rs"]),
-    deps = all_crate_deps(normal = True) + [    
-        ":build_script",
-        "@zenoh//commons/zenoh-pinned-deps-1-75",
-        "@zenoh//commons/zenoh-util",
-        "@zenoh//plugins/zenoh-backend-traits",
-        "@zenoh//plugins/zenoh-plugin-trait",
-        "@zenoh//zenoh-ext",
-        "@zenoh//zenoh",
+    deps = all_crate_deps(normal = True) + [":build_script"],
+    proc_macro_deps = all_crate_deps(proc_macro = True),
+    crate_features = [
+        "dynamic_plugin",
     ],
-    crate_features = ["dynamic_plugin"],
 )
 
 
