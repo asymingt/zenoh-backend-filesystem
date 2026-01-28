@@ -13,3 +13,6 @@
 
 # MacOS Related
 .DS_Store
+
+# Bazel
+MODULE.bazel.lock
